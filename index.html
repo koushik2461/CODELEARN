@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Codelearn | Learn C Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Codelearn<span>.</span></h1>
+
+        <nav>
+            <a href="#home" id="navHomeLink" data-i18n="navHome">Home</a>
+            <a href="#dashboard" id="navDashboardLink" data-i18n="navDashboard">Dashboard</a>
+            <a href="#topics" id="navLearnLink" data-i18n="navLearn">Learn C</a>
+            <a href="#typing-lab" id="navTypingLink">Typing Lab</a>
+            <a href="#about" data-i18n="navAbout">About</a>
+        </nav>
+        <label class="language-picker"><span data-i18n="languageLabel">Language</span>
+            <select id="languageSelect" aria-label="Language">
+                <option value="en">English</option>
+                <option value="te">తెలుగు</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </label>
+        <details class="account-panel" id="accountPanel">
+            <summary id="accountSummary">Account</summary>
+            <form id="accountForm" class="account-form" novalidate>
+                <label for="accountEmail" id="accountEmailLabel">Email</label>
+                <input id="accountEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+                <label for="accountPassword" id="accountPasswordLabel">Password</label>
+                <input id="accountPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
+                <label for="accountDisplayName" id="accountNameLabel">Display name (optional)</label>
+                <input id="accountDisplayName" type="text" maxlength="60" autocomplete="name">
+                <div class="account-actions">
+                    <button type="submit" data-auth-action="login" id="accountLoginButton">Sign in</button>
+                    <button type="submit" data-auth-action="signup" id="accountSignupButton" class="button-secondary">Create account</button>
+                    <button type="button" id="accountLogoutButton" class="button-secondary" hidden>Sign out</button>
+                    <button type="button" id="accountSaveProfileButton" class="button-secondary" hidden>Save profile</button>
+                </div>
+                <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+                <p id="accountProgress" class="account-status" hidden></p>
+            </form>
+        </details>
+    </header>
+
+    <main id="cLearningView">
+    <section class="hero" id="home">
+
+        <h2 data-i18n="heroTitle">Learn C. Think Better. Build More.</h2>
+
+        <p data-i18n="heroText">
+            Understand programming concepts, solve practical problems,
+            and improve your coding skills through interactive learning.
+        </p>
+
+        <button id="startButton" data-i18n="startLearning">
+            Start Learning
+        </button>
+
+    </section>
+
+    <section class="student-dashboard" id="dashboard" aria-labelledby="dashboardHeading">
+        <div class="dashboard-heading">
+            <h2 id="dashboardHeading" data-i18n="dashboardTitle">Student Dashboard</h2>
+            <p data-i18n="dashboardIntro">Your learning at a glance. Progress shown here is for this browser session.</p>
+        </div>
+        <div class="dashboard-grid">
+            <article class="dashboard-card">
+                <h3 data-i18n="dashboardC">Learn C</h3>
+                <p><strong id="dashboardModuleCount">18</strong> <span data-i18n="dashboardModules">curriculum modules</span></p>
+                <p id="dashboardCurrentCLesson" class="dashboard-current"></p>
+                <p><strong id="dashboardCProgress">0 / 2</strong> <span data-i18n="dashboardGuidedLessons">guided lessons completed</span></p>
+                <button type="button" id="dashboardCButton" data-i18n="dashboardContinueC">Continue Learn C</button>
+            </article>
+            <article class="dashboard-card">
+                <h3 data-i18n="dashboardTyping">Typing Lab</h3>
+                <p><strong id="dashboardTypingSections">0 / 11</strong> <span data-i18n="dashboardSections">typing sections opened</span></p>
+                <p><strong id="dashboardTypingExercises">0</strong> <span data-i18n="dashboardExercises">typing practices completed</span></p>
+                <p id="dashboardCurrentTypingLesson" class="dashboard-current"></p>
+                <button type="button" id="dashboardTypingButton" data-i18n="dashboardContinueTyping">Continue Typing Lab</button>
+            </article>
+        </div>
+    </section>
+
+    
+<section class="topics" id="topics">
+
+    <h2 data-i18n="exploreTitle">Explore C Programming</h2>
+
+    <p data-i18n="exploreText">Choose a module and begin your programming journey.</p>
+
+    <!-- All curriculum modules appear here -->
+    <div class="module-container" id="moduleContainer">
+
+    </div>
+
+</section>
+
+<!-- Selected module details -->
+<section class="module-detail topics" id="moduleDetail" hidden>
+
+    <button id="backButton" data-i18n="backModules">← Back to Modules</button>
+
+    <h2 id="moduleTitle"></h2>
+
+    <p id="moduleDescription"></p>
+
+    <!-- Topics inside the selected module -->
+    <div class="topic-container" id="topicContainer">
+
+        </div>
+
+    </section>
+
+    <section class="learning-area" id="learningArea" aria-live="polite" hidden>
+
+        <button type="button" id="backToTopicsButton" data-i18n="backTopics">← Back to Topics</button>
+
+        <h2 id="topicTitle"></h2>
+
+        <p id="topicExplanation"></p>
+
+        <div id="feedbackArea" hidden>
+
+        <h3 id="genericFeedbackTitle">Did you understand the explanation?</h3>
+
+            <button id="understoodButton">
+                Yes, I understood
+            </button>
+
+            <button id="moreHelpButton">
+                I need more explanation
+            </button>
+
+        </div>
+
+        <p id="feedbackMessage"></p>
+
+    </section>
+
+    </main>
+
+    <main id="typingLabView" hidden>
+        <section class="typing-hero" id="typing-lab">
+            <p class="typing-eyebrow" id="typingEyebrow">CODELEARN · TYPING LAB</p>
+            <h2 id="typingHeading">Typing Lab</h2>
+            <p id="typingIntroduction"></p>
+            <div class="typing-instructions" id="typingInstructions"></div>
+            <button type="button" id="typingStartButton"></button>
+        </section>
+
+        <section class="typing-course" id="typingCourse">
+            <div class="typing-course-heading" id="typingCourseHeader">
+                <h2 id="typingCourseHeading"></h2>
+                <p id="typingCourseIntroduction"></p>
+            </div>
+            <div class="typing-course-list" id="typingCourseList"></div>
+            <section class="typing-lesson-view" id="typingLessonView" hidden aria-live="polite">
+                <button type="button" class="typing-back-button" id="typingBackButton"></button>
+                <p class="typing-lesson-position" id="typingLessonPosition"></p>
+                <h2 id="typingLessonTitle"></h2>
+                <p class="typing-lesson-description" id="typingLessonDescription"></p>
+                <p class="typing-focus-detail" id="typingLessonFocus"></p>
+                <div class="typing-lesson-panel">
+                    <h3 id="typingStepsHeading"></h3>
+                    <ol id="typingLessonSteps"></ol>
+                    <h3 id="typingExampleHeading"></h3>
+                    <pre class="typing-example" id="typingLessonExample"></pre>
+                    <h3 id="typingVisualHeading"></h3>
+                    <div class="typing-lesson-visual" id="typingLessonVisual"></div>
+                    <div id="homeRowPracticeMount"></div>
+                    <div id="typingTrainerMount"></div>
+                </div>
+            </section>
+        </section>
+
+        <section class="keyboard-section" id="keyboardSection">
+            <h2 id="keyboardHeading"></h2>
+            <p id="keyboardIntroduction"></p>
+            <div class="keyboard-legend" id="keyboardLegend"></div>
+            <div class="keyboard-scroll">
+                <div class="keyboard" id="keyboardVisualization" role="group"></div>
+            </div>
+            <p class="keyboard-note" id="keyboardNote"></p>
+        </section>
+    </main>
+
+    <footer id="about">
+        <p id="footerText">© 2026 Codelearn | Learn by understanding and practicing.</p>
+    </footer>
+
+    <script src="api-client.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Local credentials must not enter source control. Keep example templates tracked.
+**/.env
+**/.env.*
+!**/.env.example
